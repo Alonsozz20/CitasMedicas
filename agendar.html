@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Cita - MINSA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Main Content */
+        main {
+            padding-top: 120px;
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+
+        .page-header {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .appointment-form {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .form-section {
+            background: #f8f9ff;
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        .form-section h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .specialty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .specialty-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .specialty-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .specialty-card.selected {
+            border-color: #667eea;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .specialty-card i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .time-slot {
+            padding: 0.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .time-slot:hover {
+            border-color: #667eea;
+        }
+
+        .time-slot.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .time-slot.unavailable {
+            background: #f5f5f5;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .summary-section {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 1rem 2rem;
+            background: #4CAF50;
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+            z-index: 3000;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            background: #f44336;
+        }
+
+        .notification.info {
+            background: #2196F3;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .specialty-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .time-slots {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-heartbeat"></i> MINSA
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="citas.html">Mis Citas</a></li>
+                <li><a href="agendar.html">Agendar</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+            </ul>
+            <div class="user-menu" id="userMenu">
+                <span id="userName">Usuario</span>
+                <button class="btn btn-secondary" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-calendar-plus"></i> Agendar Nueva Cita</h1>
+            <p>Selecciona la especialidad, fecha y hora para tu consulta médica</p>
+        </div>
+
+        <form class="appointment-form" id="appointmentForm">
+            <div class="form-grid">
+                <!-- Especialidad -->
+                <div class="form-section">
+                    <h3><i class="fas fa-user-md"></i> Especialidad Médica</h3>
+                    <div class="specialty-grid" id="specialtyGrid">
+                        <div class="specialty-card" data-specialty="cardiologia">
+                            <i class="fas fa-heartbeat"></i>
+                            <div>Cardiología</div>
+                        </div>
+                        <div class="specialty-card" data-specialty="dermatologia">
+                            <i class="fas fa-hand-dots"></i>
+                            <div>Dermatología</div>
+                        </div>
+                        <div class="specialty-card" data-specialty="neurologia">
+                            <i class="fas fa-brain"></i>
+                            <div>Neurología</div>
+                        </div>
+                        <div class="specialty-card" data-specialty="pediatria">
+                            <i class="fas fa-baby"></i>
+                            <div>Pediatría</div>
+                        </div>
+                        <div class="specialty-card" data-specialty="ginecologia">
+                            <i class="fas fa-venus"></i>
+                            <div>Ginecología</div>
+                        </div>
+                        <div class="specialty-card" data-specialty="traumatologia">
+                            <i class="fas fa-bone"></i>
+                            <div>Traumatología</div>
+                        </div>
+                        <div class="specialty-card" data-specialty="oftalmologia">
+                            <i class="fas fa-eye"></i>
+                            <div>Oftalmología</div>
+                        </div>
+                        <div class="specialty-card" data-specialty="medicina-general">
+                            <i class="fas fa-stethoscope"></i>
+                            <div>Medicina General</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fecha y Hora -->
+                <div class="form-section">
+                    <h3><i class="fas fa-calendar-alt"></i> Fecha y Hora</h3>
+                    <div class="form-group">
+                        <label for="appointmentDate">Fecha de la Cita</label>
+                        <input type="date" id="appointmentDate" required min="" onchange="generateTimeSlots()">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Horarios Disponibles</label>
+                        <div class="time-slots" id="timeSlots">
+                            <div class="time-slot" style="grid-column: 1/-1; text-align: center; color: #999;">
+                                Selecciona una fecha para ver horarios disponibles
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Información Adicional -->
+            <div class="form-section" style="margin-top: 2rem;">
+                <h3><i class="fas fa-notes-medical"></i> Información Adicional</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="symptoms">Síntomas o Motivo de Consulta</label>
+                        <textarea id="symptoms" rows="4" placeholder="Describe brevemente los síntomas o el motivo de tu consulta..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="insurance">Seguro Médico</label>
+                        <select id="insurance">
+                            <option value="">Seleccionar seguro</option>
+                            <option value="essalud">EsSalud</option>
+                            <option value="private">Seguro Privado</option>
+                            <option value="particular">Particular</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumen -->
+            <div class="summary-section" id="appointmentSummary" style="display: none;">
+                <h3><i class="fas fa-clipboard-check"></i> Resumen de la Cita</h3>
+                <div class="summary-item">
+                    <span>Especialidad:</span>
+                    <span id="summarySpecialty">-</span>
+                </div>
+                <div class="summary-item">
+                    <span>Fecha:</span>
+                    <span id="summaryDate">-</span>
+                </div>
+                <div class="summary-item">
+                    <span>Hora:</span>
+                    <span id="summaryTime">-</span>
+                </div>
+                <div class="summary-item">
+                    <span>Precio Estimado:</span>
+                    <span id="summaryPrice">S/ 80.00</span>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <button type="submit" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;">
+                    <i class="fas fa-calendar-check"></i> Confirmar Cita
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Variables globales
+        let currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        let selectedSpecialty = null;
+        let selectedTime = null;
+
+        // Especialidades con información
+        const specialties = {
+            'cardiologia': { name: 'Cardiología', price: 120 },
+            'dermatologia': { name: 'Dermatología', price: 100 },
+            'neurologia': { name: 'Neurología', price: 150 },
+            'pediatria': { name: 'Pediatría', price: 80 },
+            'ginecologia': { name: 'Ginecología', price: 90 },
+            'traumatologia': { name: 'Traumatología', price: 110 },
+            'oftalmologia': { name: 'Oftalmología', price: 85 },
+            'medicina-general': { name: 'Medicina General', price: 60 }
+        };
+
+        // Verificar autenticación
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!currentUser) {
+                showNotification('Debes iniciar sesión para agendar una cita', 'error');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+                return;
+            }
+
+            updateUI();
+            setMinDate();
+        });
+
+        // Actualizar UI
+        function updateUI() {
+            if (currentUser) {
+                document.getElementById('userName').textContent = `Hola, ${currentUser.name}`;
+            }
+        }
+
+        // Establecer fecha mínima (hoy)
+        function setMinDate() {
+            const today = new Date();
+            const minDate = today.toISOString().split('T')[0];
+            document.getElementById('appointmentDate').setAttribute('min', minDate);
+        }
+
+        // Manejo de selección de especialidad
+        document.querySelectorAll('.specialty-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // Remover selección anterior
+                document.querySelectorAll('.specialty-card').forEach(c => c.classList.remove('selected'));
+                
+                // Seleccionar especialidad actual
+                this.classList.add('selected');
+                selectedSpecialty = this.dataset.specialty;
+                
+                updateSummary();
+            });
+        });
+
+        // Generar horarios disponibles
+        function generateTimeSlots() {
+            const timeSlots = document.getElementById('timeSlots');
+            const selectedDate = document.getElementById('appointmentDate').value;
+            
+            if (!selectedDate) return;
+
+            // Generar horarios de 8:00 AM a 6:00 PM
+            const slots = [];
+            for (let hour = 8; hour < 18; hour++) {
+                for (let minute of [0, 30]) {
+                    const timeString = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+                    const isAvailable = Math.random() > 0.3; // Simular disponibilidad
+                    slots.push({ time: timeString, available: isAvailable });
+                }
+            }
+
+            timeSlots.innerHTML = '';
+            slots.forEach(slot => {
+                const slotElement = document.createElement('div');
+                slotElement.className = `time-slot ${slot.available ? '' : 'unavailable'}`;
+                slotElement.textContent = slot.time;
+                
+                if (slot.available) {
+                    slotElement.addEventListener('click', function() {
+                        document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+                        this.classList.add('selected');
+                        selectedTime = slot.time;
+                        updateSummary();
+                    });
+                }
+                
+                timeSlots.appendChild(slotElement);
+            });
+        }
+
+        // Actualizar resumen
+        function updateSummary() {
+            const summarySection = document.getElementById('appointmentSummary');
+            
+            if (selectedSpecialty && selectedTime) {
+                const specialty = specialties[selectedSpecialty];
+                const date = document.getElementById('appointmentDate').value;
+                
+                document.getElementById('summarySpecialty').textContent = specialty.name;
+                document.getElementById('summaryDate').textContent = new Date(date + 'T00:00:00').toLocaleDateString('es-ES');
+                document.getElementById('summaryTime').textContent = selectedTime;
+                document.getElementById('summaryPrice').textContent = `S/ ${specialty.price.toFixed(2)}`;
+                
+                summarySection.style.display = 'block';
+            } else {
+                summarySection.style.display = 'none';
+            }
+        }
+
+        // Manejo del formulario
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!selectedSpecialty) {
+                showNotification('Por favor selecciona una especialidad', 'error');
+                return;
+            }
+            
+            if (!selectedTime) {
+                showNotification('Por favor selecciona un horario', 'error');
+                return;
+            }
+            
+            const appointmentDate = document.getElementById('appointmentDate').value;
+            const symptoms = document.getElementById('symptoms').value;
+            const insurance = document.getElementById('insurance').value;
+            
+            // Crear nueva cita
+            const newAppointment = {
+                id: Date.now(),
+                patientId: currentUser.id,
+                specialty: selectedSpecialty,
+                specialtyName: specialties[selectedSpecialty].name,
+                date: appointmentDate,
+                time: selectedTime,
+                symptoms: symptoms,
+                insurance: insurance,
+                price: specialties[selectedSpecialty].price,
+                status: 'programada',
+                createdAt: new Date().toISOString()
+            };
+            
+            // Obtener citas existentes
+            let appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+            appointments.push(newAppointment);
+            localStorage.setItem('appointments', JSON.stringify(appointments));
+            
+            // Actualizar usuario actual
+            if (!currentUser.appointments) {
+                currentUser.appointments = [];
+            }
+            currentUser.appointments.push(newAppointment.id);
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            // Actualizar lista de usuarios
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex] = { ...currentUser, password: users[userIndex].password };
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+            
+            showNotification('¡Cita agendada exitosamente!', 'success');
+            
+            // Simular envío de notificación
+            setTimeout(() => {
+                showNotification('Se ha enviado un recordatorio por email', 'info');
+            }, 1500);
+            
+            // Redirigir a mis citas después de 3 segundos
+            setTimeout(() => {
+                window.location.href = 'citas.html';
+            }, 3000);
+        });
+
+        // Cerrar sesión
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        // Mostrar notificaciones
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.className = 'notification';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

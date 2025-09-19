@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Citas - MINSA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #667eea;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-danger {
+            background: #ff4757;
+            color: white;
+        }
+
+        .btn-success {
+            background: #2ed573;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Main Content */
+        main {
+            padding-top: 120px;
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+
+        .page-header {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .page-title {
+            color: #667eea;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .appointments-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-tab.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .appointments-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .appointment-card {
+            border: 2px solid #f0f0f0;
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .appointment-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .appointment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .appointment-specialty {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #667eea;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-programada {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .status-confirmada {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+
+        .status-completada {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .status-cancelada {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+
+        .appointment-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+        }
+
+        .appointment-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #ddd;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            right: 15px;
+            top: 15px;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 1rem 2rem;
+            background: #4CAF50;
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+            z-index: 3000;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            background: #f44336;
+        }
+
+        .notification.info {
+            background: #2196F3;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .page-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .appointment-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .appointment-details {
+                grid-template-columns: 1fr;
+            }
+
+            .appointment-actions {
+                justify-content: center;
+            }
+
+            .filter-tabs {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-heartbeat"></i> MINSA
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="citas.html" class="active">Mis Citas</a></li>
+                <li><a href="agendar.html">Agendar</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+            </ul>
+            <div class="user-menu">
+                <span id="userName">Usuario</span>
+                <button class="btn btn-secondary" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title"><i class="fas fa-calendar-alt"></i> Mis Citas Médicas</h1>
+                <p>Gestiona y consulta todas tus citas médicas</p>
+            </div>
+            <a href="agendar.html" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Nueva Cita
+            </a>
+        </div>
+
+        <!-- Estadísticas -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-calendar-check stat-icon" style="color: #2ed573;"></i>
+                <div class="stat-number" id="totalAppointments">0</div>
+                <div class="stat-label">Total de Citas</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock stat-icon" style="color: #667eea;"></i>
+                <div class="stat-number" id="pendingAppointments">0</div>
+                <div class="stat-label">Próximas Citas</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-check-circle stat-icon" style="color: #7b1fa2;"></i>
+                <div class="stat-number" id="completedAppointments">0</div>
+                <div class="stat-label">Completadas</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-times-circle stat-icon" style="color: #ff4757;"></i>
+                <div class="stat-number" id="cancelledAppointments">0</div>
+                <div class="stat-label">Canceladas</div>
+            </div>
+        </div>
+
+        <!-- Sección de Citas -->
+        <div class="appointments-section">
+            <div class="filter-tabs">
+                <div class="filter-tab active" data-filter="all">
+                    <i class="fas fa-list"></i> Todas
+                </div>
+                <div class="filter-tab" data-filter="programada">
+                    <i class="fas fa-clock"></i> Programadas
+                </div>
+                <div class="filter-tab" data-filter="confirmada">
+                    <i class="fas fa-check"></i> Confirmadas
+                </div>
+                <div class="filter-tab" data-filter="completada">
+                    <i class="fas fa-check-circle"></i> Completadas
+                </div>
+                <div class="filter-tab" data-filter="cancelada">
+                    <i class="fas fa-times"></i> Canceladas
+                </div>
+            </div>
+
+            <div class="appointments-grid" id="appointmentsGrid">
+                <!-- Las citas se cargarán dinámicamente -->
+                <div class="empty-state" id="emptyState">
+                    <i class="fas fa-calendar-times"></i>
+                    <h3>No tienes citas médicas</h3>
+                    <p>Agenda tu primera cita para comenzar a cuidar tu salud</p>
+                    <a href="agendar.html" class="btn btn-primary" style="margin-top: 1rem;">
+                        <i class="fas fa-plus"></i> Agendar Cita
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Detalles de Cita -->
+    <div id="appointmentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('appointmentModal')">&times;</span>
+            <h2 id="modalTitle"><i class="fas fa-info-circle"></i> Detalles de la Cita</h2>
+            <div id="modalContent">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Cancelar Cita -->
+    <div id="cancelModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('cancelModal')">&times;</span>
+            <h2><i class="fas fa-exclamation-triangle" style="color: #ff4757;"></i> Cancelar Cita</h2>
+            <p>¿Estás seguro de que deseas cancelar esta cita médica?</p>
+            <div style="margin-top: 2rem; text-align: right;">
+                <button class="btn btn-secondary" onclick="closeModal('cancelModal')" style="margin-right: 1rem;">
+                    <i class="fas fa-times"></i> No, Mantener
+                </button>
+                <button class="btn btn-danger" onclick="confirmCancelAppointment()">
+                    <i class="fas fa-trash"></i> Sí, Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Variables globales
+        let currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        let appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+        let userAppointments = [];
+        let currentFilter = 'all';
+        let appointmentToCancel = null;
+
+        // Especialidades con iconos
+        const specialtyIcons = {
+            'cardiologia': 'fas fa-heartbeat',
+            'dermatologia': 'fas fa-hand-dots',
+            'neurologia': 'fas fa-brain',
+            'pediatria': 'fas fa-baby',
+            'ginecologia': 'fas fa-venus',
+            'traumatologia': 'fas fa-bone',
+            'oftalmologia': 'fas fa-eye',
+            'medicina-general': 'fas fa-stethoscope'
+        };
+
+        // Verificar autenticación
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!currentUser) {
+                showNotification('Debes iniciar sesión para ver tus citas', 'error');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+                return;
+            }
+
+            updateUI();
+            loadAppointments();
+            setupEventListeners();
+        });
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Filtros de citas
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilter = this.dataset.filter;
+                    renderAppointments();
+                });
+            });
+        }
+
+        // Actualizar UI
+        function updateUI() {
+            if (currentUser) {
+                document.getElementById('userName').textContent = `Hola, ${currentUser.name}`;
+            }
+        }
+
+        // Cargar citas del usuario
+        function loadAppointments() {
+            userAppointments = appointments.filter(apt => apt.patientId === currentUser.id);
+            updateStats();
+            renderAppointments();
+        }
+
+        // Actualizar estadísticas
+        function updateStats() {
+            const total = userAppointments.length;
+            const pending = userAppointments.filter(apt => ['programada', 'confirmada'].includes(apt.status)).length;
+            const completed = userAppointments.filter(apt => apt.status === 'completada').length;
+            const cancelled = userAppointments.filter(apt => apt.status === 'cancelada').length;
+
+            document.getElementById('totalAppointments').textContent = total;
+            document.getElementById('pendingAppointments').textContent = pending;
+            document.getElementById('completedAppointments').textContent = completed;
+            document.getElementById('cancelledAppointments').textContent = cancelled;
+        }
+
+        // Renderizar citas
+        function renderAppointments() {
+            const grid = document.getElementById('appointmentsGrid');
+            const emptyState = document.getElementById('emptyState');
+            
+            let filteredAppointments = userAppointments;
+            
+            if (currentFilter !== 'all') {
+                filteredAppointments = userAppointments.filter(apt => apt.status === currentFilter);
+            }
+
+            if (filteredAppointments.length === 0) {
+                grid.innerHTML = '';
+                grid.appendChild(emptyState);
+                return;
+            }
+
+            // Ordenar por fecha (más recientes primero)
+            filteredAppointments.sort((a, b) => new Date(b.date + 'T' + b.time) - new Date(a.date + 'T' + a.time));
+
+            grid.innerHTML = filteredAppointments.map(appointment => createAppointmentCard(appointment)).join('');
+        }
+
+        // Crear tarjeta de cita
+        function createAppointmentCard(appointment) {
+            const appointmentDate = new Date(appointment.date + 'T' + appointment.time);
+            const formattedDate = appointmentDate.toLocaleDateString('es-ES', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            const formattedTime = appointment.time;
+            const icon = specialtyIcons[appointment.specialty] || 'fas fa-stethoscope';
+            
+            const isPast = appointmentDate < new Date();
+            const canCancel = ['programada', 'confirmada'].includes(appointment.status) && !isPast;
+            const canReschedule = appointment.status === 'programada' && !isPast;
+
+            return `
+                <div class="appointment-card" data-status="${appointment.status}">
+                    <div class="appointment-header">
+                        <div class="appointment-specialty">
+                            <i class="${icon}"></i>
+                            ${appointment.specialtyName}
+                        </div>
+                        <span class="status-badge status-${appointment.status}">
+                            ${getStatusText(appointment.status)}
+                        </span>
+                    </div>
+                    
+                    <div class="appointment-details">
+                        <div class="detail-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>${formattedDate}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-clock"></i>
+                            <span>${formattedTime}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span>S/ ${appointment.price.toFixed(2)}</span>
+                        </div>
+                        ${appointment.insurance ? `
+                        <div class="detail-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>${getInsuranceText(appointment.insurance)}</span>
+                        </div>
+                        ` : ''}
+                    </div>
+                    
+                    ${appointment.symptoms ? `
+                    <div class="detail-item" style="margin-bottom: 1rem;">
+                        <i class="fas fa-notes-medical"></i>
+                        <span>${appointment.symptoms}</span>
+                    </div>
+                    ` : ''}
+                    
+                    <div class="appointment-actions">
+                        <button class="btn btn-secondary btn-sm" onclick="viewAppointmentDetails(${appointment.id})">
+                            <i class="fas fa-eye"></i> Ver Detalles
+                        </button>
+                        ${canReschedule ? `
+                        <button class="btn btn-primary btn-sm" onclick="rescheduleAppointment(${appointment.id})">
+                            <i class="fas fa-edit"></i> Reprogramar
+                        </button>
+                        ` : ''}
+                        ${canCancel ? `
+                        <button class="btn btn-danger btn-sm" onclick="showCancelModal(${appointment.id})">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Obtener texto del estado
+        function getStatusText(status) {
+            const statusMap = {
+                'programada': 'Programada',
+                'confirmada': 'Confirmada',
+                'completada': 'Completada',
+                'cancelada': 'Cancelada'
+            };
+            return statusMap[status] || status;
+        }
+
+        // Obtener texto del seguro
+        function getInsuranceText(insurance) {
+            const insuranceMap = {
+                'essalud': 'EsSalud',
+                'private': 'Seguro Privado',
+                'particular': 'Particular'
+            };
+            return insuranceMap[insurance] || insurance;
+        }
+
+        // Ver detalles de la cita
+        function viewAppointmentDetails(appointmentId) {
+            const appointment = userAppointments.find(apt => apt.id === appointmentId);
+            if (!appointment) return;
+
+            const appointmentDate = new Date(appointment.date + 'T' + appointment.time);
+            const formattedDate = appointmentDate.toLocaleDateString('es-ES', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            const icon = specialtyIcons[appointment.specialty] || 'fas fa-stethoscope';
+
+            const modalContent = `
+                <div style="margin-top: 1.5rem;">
+                    <div class="detail-item" style="margin-bottom: 1rem; font-size: 1.1rem;">
+                        <i class="${icon}" style="color: #667eea;"></i>
+                        <strong>${appointment.specialtyName}</strong>
+                    </div>
+                    
+                    <div class="detail-item" style="margin-bottom: 0.8rem;">
+                        <i class="fas fa-calendar"></i>
+                        <span>${formattedDate}</span>
+                    </div>
+                    
+                    <div class="detail-item" style="margin-bottom: 0.8rem;">
+                        <i class="fas fa-clock"></i>
+                        <span>${appointment.time}</span>
+                    </div>
+                    
+                    <div class="detail-item" style="margin-bottom: 0.8rem;">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>S/ ${appointment.price.toFixed(2)}</span>
+                    </div>
+                    
+                    ${appointment.insurance ? `
+                    <div class="detail-item" style="margin-bottom: 0.8rem;">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>${getInsuranceText(appointment.insurance)}</span>
+                    </div>
+                    ` : ''}
+                    
+                    <div class="detail-item" style="margin-bottom: 0.8rem;">
+                        <i class="fas fa-info-circle"></i>
+                        <span class="status-badge status-${appointment.status}">${getStatusText(appointment.status)}</span>
+                    </div>
+                    
+                    ${appointment.symptoms ? `
+                    <div style="margin-top: 1.5rem; padding: 1rem; background: #f8f9ff; border-radius: 10px;">
+                        <h4 style="margin-bottom: 0.5rem; color: #667eea;">
+                            <i class="fas fa-notes-medical"></i> Síntomas/Motivo
+                        </h4>
+                        <p>${appointment.symptoms}</p>
+                    </div>
+                    ` : ''}
+                    
+                    <div style="margin-top: 1.5rem; padding: 1rem; background: #f0f0f0; border-radius: 10px; font-size: 0.9rem; color: #666;">
+                        <strong>Cita creada:</strong> ${new Date(appointment.createdAt).toLocaleDateString('es-ES')}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('modalContent').innerHTML = modalContent;
+            openModal('appointmentModal');
+        }
+
+        // Mostrar modal de cancelación
+        function showCancelModal(appointmentId) {
+            appointmentToCancel = appointmentId;
+            openModal('cancelModal');
+        }
+
+        // Confirmar cancelación
+        function confirmCancelAppointment() {
+            if (!appointmentToCancel) return;
+
+            // Actualizar estado de la cita
+            const appointmentIndex = appointments.findIndex(apt => apt.id === appointmentToCancel);
+            if (appointmentIndex !== -1) {
+                appointments[appointmentIndex].status = 'cancelada';
+                localStorage.setItem('appointments', JSON.stringify(appointments));
+            }
+
+            loadAppointments();
+            closeModal('cancelModal');
+            showNotification('Cita cancelada exitosamente', 'success');
+            
+            // Simular notificación de cancelación
+            setTimeout(() => {
+                showNotification('Se ha enviado confirmación de cancelación por email', 'info');
+            }, 1500);
+
+            appointmentToCancel = null;
+        }
+
+        // Reprogramar cita
+        function rescheduleAppointment(appointmentId) {
+            showNotification('Redirigiendo a reprogramar cita...', 'info');
+            // En una implementación real, se redirigiría a una página de reprogramación
+            setTimeout(() => {
+                showNotification('Funcionalidad en desarrollo', 'info');
+            }, 1500);
+        }
+
+        // Funciones de modal
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Cerrar modal al hacer click fuera
+        window.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        });
+
+        // Cerrar sesión
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        // Mostrar notificaciones
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.className = 'notification';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

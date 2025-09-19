@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - MINSA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #667eea;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Main Content */
+        main {
+            padding-top: 120px;
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+
+        .page-header {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            margin: 0 auto 1rem;
+        }
+
+        .profile-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+
+        .profile-sidebar {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+
+        .profile-main {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem;
+            color: #666;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .profile-section {
+            display: none;
+        }
+
+        .profile-section.active {
+            display: block;
+        }
+
+        .section-title {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group input[readonly] {
+            background: #f5f5f5;
+            color: #666;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+            color: #667eea;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .medical-history {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .history-header {
+            background: #f8f9ff;
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .history-content {
+            padding: 1rem;
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 1rem 2rem;
+            background: #4CAF50;
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+            z-index: 3000;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            background: #f44336;
+        }
+
+        .notification.info {
+            background: #2196F3;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .profile-sidebar {
+                margin-bottom: 1rem;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .sidebar-menu li {
+                margin-bottom: 0;
+            }
+
+            .sidebar-menu a {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-heartbeat"></i> MINSA
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="citas.html">Mis Citas</a></li>
+                <li><a href="agendar.html">Agendar</a></li>
+                <li><a href="perfil.html" class="active">Perfil</a></li>
+            </ul>
+            <div class="user-menu">
+                <span id="userName">Usuario</span>
+                <button class="btn btn-secondary" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <div class="profile-avatar">
+                <i class="fas fa-user" id="avatarIcon"></i>
+            </div>
+            <h1 id="profileName">Mi Perfil</h1>
+            <p>Gestiona tu información personal y configuración de cuenta</p>
+        </div>
+
+        <div class="profile-content">
+            <!-- Sidebar -->
+            <div class="profile-sidebar">
+                <ul class="sidebar-menu">
+                    <li>
+                        <a href="#" class="active" data-section="personal">
+                            <i class="fas fa-user"></i>
+                            Información Personal
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" data-section="statistics">
+                            <i class="fas fa-chart-line"></i>
+                            Estadísticas
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" data-section="medical">
+                            <i class="fas fa-notes-medical"></i>
+                            Historia Médica
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" data-section="security">
+                            <i class="fas fa-shield-alt"></i>
+                            Seguridad
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" data-section="notifications">
+                            <i class="fas fa-bell"></i>
+                            Notificaciones
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Main Content -->
+            <div class="profile-main">
+                <!-- Información Personal -->
+                <div class="profile-section active" id="personal">
+                    <h2 class="section-title">
+                        <i class="fas fa-user"></i> Información Personal
+                    </h2>
+                    
+                    <form id="personalForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fullName">Nombre Completo</label>
+                                <input type="text" id="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Correo Electrónico</label>
+                                <input type="email" id="email" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Teléfono</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="birthDate">Fecha de Nacimiento</label>
+                                <input type="date" id="birthDate">
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Género</label>
+                                <select id="gender">
+                                    <option value="">Seleccionar</option>
+                                    <option value="masculino">Masculino</option>
+                                    <option value="femenino">Femenino</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="bloodType">Tipo de Sangre</label>
+                                <select id="bloodType">
+                                    <option value="">Seleccionar</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">Dirección</label>
+                            <textarea id="address" rows="3" placeholder="Ingrese su dirección completa"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="emergencyContact">Contacto de Emergencia</label>
+                            <input type="text" id="emergencyContact" placeholder="Nombre y teléfono">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Guardar Cambios
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Estadísticas -->
+                <div class="profile-section" id="statistics">
+                    <h2 class="section-title">
+                        <i class="fas fa-chart-line"></i> Estadísticas de Salud
+                    </h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-calendar-check stat-icon"></i>
+                            <div class="stat-number" id="totalVisits">0</div>
+                            <div class="stat-label">Consultas Totales</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-calendar stat-icon"></i>
+                            <div class="stat-number" id="thisYear">0</div>
+                            <div class="stat-label">Este Año</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-user-md stat-icon"></i>
+                            <div class="stat-number" id="specialtiesVisited">0</div>
+                            <div class="stat-label">Especialidades</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-clock stat-icon"></i>
+                            <div class="stat-number" id="avgWaitTime">-</div>
+                            <div class="stat-label">Tiempo Promedio</div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin: 2rem 0 1rem; color: #667eea;">
+                        <i class="fas fa-chart-pie"></i> Distribución por Especialidad
+                    </h3>
+                    <div id="specialtyChart">
+                        <div style="text-align: center; padding: 2rem; color: #666;">
+                            <i class="fas fa-chart-pie" style="font-size: 3rem; opacity: 0.3; margin-bottom: 1rem; display: block;"></i>
+                            Consulta algunas especialidades para ver estadísticas
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historia Médica -->
+                <div class="profile-section" id="medical">
+                    <h2 class="section-title">
+                        <i class="fas fa-notes-medical"></i> Historia Médica
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label for="allergies">Alergias</label>
+                        <textarea id="allergies" rows="3" placeholder="Describa cualquier alergia conocida (medicamentos, alimentos, etc.)"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="medications">Medicamentos Actuales</label>
+                        <textarea id="medications" rows="3" placeholder="Liste los medicamentos que toma actualmente"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="conditions">Condiciones Médicas</label>
+                        <textarea id="conditions" rows="3" placeholder="Condiciones médicas crónicas o relevantes"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="surgeries">Cirugías Previas</label>
+                        <textarea id="surgeries" rows="3" placeholder="Historial de cirugías y fechas aproximadas"></textarea>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary" onclick="saveMedicalHistory()">
+                        <i class="fas fa-save"></i> Guardar Historia Médica
+                    </button>
+                    
+                    <h3 style="margin: 2rem 0 1rem; color: #667eea;">
+                        <i class="fas fa-history"></i> Historial de Consultas
+                    </h3>
+                    <div id="medicalHistory">
+                        <!-- Se cargará dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Seguridad -->
+                <div class="profile-section" id="security">
+                    <h2 class="section-title">
+                        <i class="fas fa-shield-alt"></i> Seguridad de la Cuenta
+                    </h2>
+                    
+                    <form id="passwordForm">
+                        <div class="form-group">
+                            <label for="currentPassword">Contraseña Actual</label>
+                            <input type="password" id="currentPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">Nueva Contraseña</label>
+                            <input type="password" id="newPassword" required minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirmar Nueva Contraseña</label>
+                            <input type="password" id="confirmPassword" required minlength="6">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-key"></i> Cambiar Contraseña
+                        </button>
+                    </form>
+                    
+                    <div style="margin-top: 2rem; padding: 1.5rem; background: #f8f9ff; border-radius: 10px;">
+                        <h4 style="color: #667eea; margin-bottom: 1rem;">
+                            <i class="fas fa-info-circle"></i> Información de la Cuenta
+                        </h4>
+                        <p><strong>Fecha de registro:</strong> <span id="registrationDate">-</span></p>
+                        <p><strong>Último acceso:</strong> <span id="lastLogin">Ahora</span></p>
+                        <p><strong>Estado de la cuenta:</strong> <span style="color: #2ed573;">Activa</span></p>
+                    </div>
+                </div>
+
+                <!-- Notificaciones -->
+                <div class="profile-section" id="notifications">
+                    <h2 class="section-title">
+                        <i class="fas fa-bell"></i> Preferencias de Notificaciones
+                    </h2>
+                    
+                    <div style="space-y: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #f8f9ff; border-radius: 10px; margin-bottom: 1rem;">
+                            <div>
+                                <h4 style="color: #333; margin-bottom: 0.5rem;">Recordatorios de Citas</h4>
+                                <p style="color: #666; font-size: 0.9rem;">Recibir recordatorios 24 horas antes de la cita</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="appointmentReminders" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #f8f9ff; border-radius: 10px; margin-bottom: 1rem;">
+                            <div>
+                                <h4 style="color: #333; margin-bottom: 0.5rem;">Notificaciones por Email</h4>
+                                <p style="color: #666; font-size: 0.9rem;">Recibir confirmaciones y actualizaciones por correo</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="emailNotifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #f8f9ff; border-radius: 10px; margin-bottom: 1rem;">
+                            <div>
+                                <h4 style="color: #333; margin-bottom: 0.5rem;">Notificaciones por SMS</h4>
+                                <p style="color: #666; font-size: 0.9rem;">Recibir mensajes de texto para citas importantes</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="smsNotifications">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #f8f9ff; border-radius: 10px; margin-bottom: 1rem;">
+                            <div>
+                                <h4 style="color: #333; margin-bottom: 0.5rem;">Promociones y Ofertas</h4>
+                                <p style="color: #666; font-size: 0.9rem;">Recibir información sobre promociones médicas</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="promotionalNotifications">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary" onclick="saveNotificationPreferences()">
+                        <i class="fas fa-save"></i> Guardar Preferencias
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <style>
+        /* Switch Toggle Styles */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #667eea;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+    </style>
+
+    <script>
+        // Variables globales
+        let currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        let appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+
+        // Verificar autenticación
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!currentUser) {
+                showNotification('Debes iniciar sesión para acceder al perfil', 'error');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+                return;
+            }
+
+            updateUI();
+            loadUserData();
+            setupEventListeners();
+            loadStatistics();
+        });
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Menu de secciones
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remover clase activa
+                    document.querySelectorAll('.sidebar-menu a').forEach(l => l.classList.remove('active'));
+                    document.querySelectorAll('.profile-section').forEach(s => s.classList.remove('active'));
+                    
+                    // Activar sección seleccionada
+                    this.classList.add('active');
+                    document.getElementById(this.dataset.section).classList.add('active');
+                });
+            });
+
+            // Formulario de información personal
+            document.getElementById('personalForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                savePersonalInfo();
+            });
+
+            // Formulario de cambio de contraseña
+            document.getElementById('passwordForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                changePassword();
+            });
+        }
+
+        // Actualizar UI
+        function updateUI() {
+            if (currentUser) {
+                document.getElementById('userName').textContent = `Hola, ${currentUser.name}`;
+                document.getElementById('profileName').textContent = currentUser.name;
+                
+                // Iniciales para el avatar
+                const initials = currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase();
+                document.getElementById('avatarIcon').textContent = initials;
+            }
+        }
+
+        // Cargar datos del usuario
+        function loadUserData() {
+            // Información personal
+            document.getElementById('fullName').value = currentUser.name || '';
+            document.getElementById('email').value = currentUser.email || '';
+            document.getElementById('phone').value = currentUser.phone || '';
+            document.getElementById('birthDate').value = currentUser.birthDate || '';
+            document.getElementById('gender').value = currentUser.gender || '';
+            document.getElementById('bloodType').value = currentUser.bloodType || '';
+            document.getElementById('address').value = currentUser.address || '';
+            document.getElementById('emergencyContact').value = currentUser.emergencyContact || '';
+
+            // Historia médica
+            document.getElementById('allergies').value = currentUser.allergies || '';
+            document.getElementById('medications').value = currentUser.medications || '';
+            document.getElementById('conditions').value = currentUser.conditions || '';
+            document.getElementById('surgeries').value = currentUser.surgeries || '';
+
+            // Información de seguridad
+            if (currentUser.registrationDate) {
+                const regDate = new Date(currentUser.registrationDate);
+                document.getElementById('registrationDate').textContent = regDate.toLocaleDateString('es-ES');
+            }
+
+            // Preferencias de notificaciones
+            document.getElementById('appointmentReminders').checked = currentUser.appointmentReminders !== false;
+            document.getElementById('emailNotifications').checked = currentUser.emailNotifications !== false;
+            document.getElementById('smsNotifications').checked = currentUser.smsNotifications === true;
+            document.getElementById('promotionalNotifications').checked = currentUser.promotionalNotifications === true;
+
+            loadMedicalHistory();
+        }
+
+        // Guardar información personal
+        function savePersonalInfo() {
+            const updatedData = {
+                name: document.getElementById('fullName').value,
+                phone: document.getElementById('phone').value,
+                birthDate: document.getElementById('birthDate').value,
+                gender: document.getElementById('gender').value,
+                bloodType: document.getElementById('bloodType').value,
+                address: document.getElementById('address').value,
+                emergencyContact: document.getElementById('emergencyContact').value
+            };
+
+            // Actualizar usuario actual
+            Object.assign(currentUser, updatedData);
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+            // Actualizar en la lista de usuarios
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                Object.assign(users[userIndex], updatedData);
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+
+            updateUI();
+            showNotification('Información personal actualizada correctamente', 'success');
+        }
+
+        // Cambiar contraseña
+        function changePassword() {
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Verificar contraseña actual
+            const user = users.find(u => u.id === currentUser.id);
+            if (!user || user.password !== currentPassword) {
+                showNotification('La contraseña actual es incorrecta', 'error');
+                return;
+            }
+
+            // Verificar confirmación
+            if (newPassword !== confirmPassword) {
+                showNotification('Las contraseñas no coinciden', 'error');
+                return;
+            }
+
+            // Actualizar contraseña
+            user.password = newPassword;
+            localStorage.setItem('users', JSON.stringify(users));
+
+            // Limpiar formulario
+            document.getElementById('passwordForm').reset();
+            
+            showNotification('Contraseña cambiada exitosamente', 'success');
+        }
+
+        // Guardar historia médica
+        function saveMedicalHistory() {
+            const medicalData = {
+                allergies: document.getElementById('allergies').value,
+                medications: document.getElementById('medications').value,
+                conditions: document.getElementById('conditions').value,
+                surgeries: document.getElementById('surgeries').value
+            };
+
+            // Actualizar usuario actual
+            Object.assign(currentUser, medicalData);
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+            // Actualizar en la lista de usuarios
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                Object.assign(users[userIndex], medicalData);
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+
+            showNotification('Historia médica guardada correctamente', 'success');
+        }
+
+        // Guardar preferencias de notificaciones
+        function saveNotificationPreferences() {
+            const preferences = {
+                appointmentReminders: document.getElementById('appointmentReminders').checked,
+                emailNotifications: document.getElementById('emailNotifications').checked,
+                smsNotifications: document.getElementById('smsNotifications').checked,
+                promotionalNotifications: document.getElementById('promotionalNotifications').checked
+            };
+
+            // Actualizar usuario actual
+            Object.assign(currentUser, preferences);
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+            // Actualizar en la lista de usuarios
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                Object.assign(users[userIndex], preferences);
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+
+            showNotification('Preferencias de notificación guardadas', 'success');
+        }
+
+        // Cargar estadísticas
+        function loadStatistics() {
+            const userAppointments = appointments.filter(apt => apt.patientId === currentUser.id);
+            const currentYear = new Date().getFullYear();
+            const thisYearAppointments = userAppointments.filter(apt => 
+                new Date(apt.date).getFullYear() === currentYear
+            );
+
+            // Especialidades únicas visitadas
+            const specialtiesSet = new Set(userAppointments.map(apt => apt.specialty));
+            
+            // Actualizar estadísticas
+            document.getElementById('totalVisits').textContent = userAppointments.length;
+            document.getElementById('thisYear').textContent = thisYearAppointments.length;
+            document.getElementById('specialtiesVisited').textContent = specialtiesSet.size;
+            document.getElementById('avgWaitTime').textContent = '15 min'; // Simulado
+
+            // Mostrar distribución por especialidad si hay datos
+            if (userAppointments.length > 0) {
+                displaySpecialtyChart(userAppointments);
+            }
+        }
+
+        // Mostrar gráfico de especialidades (simplificado)
+        function displaySpecialtyChart(userAppointments) {
+            const specialtyCount = {};
+            userAppointments.forEach(apt => {
+                specialtyCount[apt.specialtyName] = (specialtyCount[apt.specialtyName] || 0) + 1;
+            });
+
+            const chartContainer = document.getElementById('specialtyChart');
+            chartContainer.innerHTML = '';
+
+            Object.entries(specialtyCount).forEach(([specialty, count]) => {
+                const percentage = (count / userAppointments.length * 100).toFixed(1);
+                
+                const item = document.createElement('div');
+                item.style.cssText = `
+                    display: flex; 
+                    justify-content: space-between; 
+                    align-items: center; 
+                    padding: 0.8rem; 
+                    margin-bottom: 0.5rem; 
+                    background: #f8f9ff; 
+                    border-radius: 8px;
+                `;
+                
+                item.innerHTML = `
+                    <span style="color: #333; font-weight: 500;">${specialty}</span>
+                    <span style="color: #667eea; font-weight: bold;">${count} (${percentage}%)</span>
+                `;
+                
+                chartContainer.appendChild(item);
+            });
+        }
+
+        // Cargar historial médico
+        function loadMedicalHistory() {
+            const userAppointments = appointments.filter(apt => 
+                apt.patientId === currentUser.id && apt.status === 'completada'
+            ).sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            const historyContainer = document.getElementById('medicalHistory');
+            
+            if (userAppointments.length === 0) {
+                historyContainer.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; color: #666;">
+                        <i class="fas fa-notes-medical" style="font-size: 3rem; opacity: 0.3; margin-bottom: 1rem; display: block;"></i>
+                        No tienes historial de consultas completadas
+                    </div>
+                `;
+                return;
+            }
+
+            historyContainer.innerHTML = userAppointments.map(apt => `
+                <div class="medical-history">
+                    <div class="history-header">
+                        <div>
+                            <strong>${apt.specialtyName}</strong>
+                            <span style="color: #666; margin-left: 1rem;">
+                                ${new Date(apt.date).toLocaleDateString('es-ES')}
+                            </span>
+                        </div>
+                        <span style="color: #667eea;">S/ ${apt.price.toFixed(2)}</span>
+                    </div>
+                    <div class="history-content">
+                        <p><strong>Motivo de consulta:</strong> ${apt.symptoms || 'No especificado'}</p>
+                        ${apt.insurance ? `<p><strong>Seguro:</strong> ${apt.insurance}</p>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Cerrar sesión
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        // Mostrar notificaciones
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.className = 'notification';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
